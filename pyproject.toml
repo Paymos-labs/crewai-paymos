@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "paymos-crewai"
+version = "1.0.0"
+description = "Official Paymos CrewAI tools for accepting stablecoin and XAUT payments, managing payment channels, and reading merchant balances and withdrawals"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Paymos Labs", email = "support@paymos.io" }]
+keywords = [
+  "paymos",
+  "crewai",
+  "crewai-tools",
+  "ai-agents",
+  "payments",
+  "stablecoins",
+  "usdt",
+  "usdc",
+  "usd1",
+  "dai",
+  "xaut",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business :: Financial",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = [
+  "crewai>=0.100.0",
+  "requests>=2.31.0",
+  "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2.2",
+  "pytest>=8.0.0",
+  "ruff>=0.9.0",
+  "twine>=6.1.0",
+]
+
+[project.urls]
+Homepage = "https://paymos.io"
+Documentation = "https://paymos.io/docs/overview"
+Repository = "https://github.com/Paymos-labs/crewai-paymos"
+Issues = "https://github.com/Paymos-labs/crewai-paymos/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/paymos_crewai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
